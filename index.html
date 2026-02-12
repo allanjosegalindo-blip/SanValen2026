@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>San Valentín</title>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #4B3570; /* Lila oscuro */
+      font-family: Arial, sans-serif;
+      overflow-x: hidden;
+      animation: fadeIn 1.2s ease;
+    }
+
+    /* ---- TRANSICIONES ENTRE PANTALLAS ---- */
+    .fade {
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+    .fade.show {
+      opacity: 1;
+    }
+
+    /* ---- PETALOS ---- */
+    .petal-curtain {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .petal {
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      background: rgba(200, 0, 40, 0.9); /* ROJO FUERTE */
+      border-radius: 50%;
+      filter: blur(1px);
+      animation: petal-fall linear infinite;
+    }
+
+    @keyframes petal-fall {
+      0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* Corazones fondo */
+    .hearts-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .heart-float {
+      position: absolute;
+      color: rgba(255,255,255,0.9);
+      animation: floatUp 4s linear forwards;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(0.8); opacity: 1; }
+      100% { transform: translateY(-200px) scale(1.5); opacity: 0; }
+    }
+
+    /* Contenedores de pantallas */
+    .container {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      position: relative;
+      z-index: 3;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .container.show {
+      display: flex !important;
+    }
+
+    input, button {
+      padding: 10px;
+      border-radius: 5px;
+      border: none;
+      margin: 10px;
+      font-size: 1.1em;
+    }
+
+    button {
+      background-color: #fff;
+      color: #ff4b5c;
+      border-radius: 20px;
+      cursor: pointer;
+      padding: 10px 25px;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+    }
+
+    .btn-romantic {
+      animation: pulse 1.5s infinite;
+      box-shadow: 0 0 15px rgba(255, 120, 150, 0.5);
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1); }
+      100% { transform: scale(1); }
+    }
+
+    .heart {
+      font-size: 5em;
+      animation: pulse 1s infinite;
+    }
+
+    /* Botón NO escapando */
+    #noBtn {
+      position: absolute;
+    }
+
+    /* Collage */
+    #collageContainer {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+      width: 80%;
+      max-width: 800px;
+    }
+
+    #collageContainer img {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 15px;
+      box-shadow: 0 0 10px rgba(255,255,255,0.6);
+      animation: fadeIn 1.2s ease;
+    }
+
+    .nakama {
+      font-size: 1.4em;
+      color: #EECFFF;
+      margin-top: 25px;
+      font-weight: bold;
+      text-shadow: 1px 1px 4px rgba(255,255,255,0.7);
+    }
+
+    /* Pantalla final */
+    #finalScreen img {
+      width: 300px;
+      border-radius: 20px;
+      margin-top: 20px;
+      box-shadow: 0 0 15px rgba(255,255,255,0.7);
+    }
+
+    h1, h2, h3, p {
+      color: white;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- Pétalos -->
+  <div class="petal-curtain" id="petalCurtain"></div>
+
+  <!-- Música -->
+  <audio id="bgMusic" src="musica.mp3" autoplay loop></audio>
+
+  <!-- Corazones -->
+  <div class="hearts-container" id="hearts"></div>
+
+  <!-- PANTALLA 1 -->
+  <div class="container fade show" id="login">
+    <h1>💌 Ingresa la contraseña</h1>
+    <p>Pista: La cafetería que más nos gusta una de las primeras a las que fuimos y donde el mesero ya nos juna seguro.... 🍰</p>
+    <input type="password" id="password" placeholder="Escribe aquí...">
+    <button onclick="transitionTo('collage')">Entrar</button>
+  </div>
+
+  <!-- COLLAGE -->
+  <div class="container fade" id="collage">
+    <h1>Nuestros Momentos 💞</h1>
+    <p>Desde solo salir a comer algo, hasta carreras o algun lugar random, es como ir en la gran ruta maritima...</p>
+
+    <div id="collageContainer">
+      <img src="jeni3.jpeg">
+      <img src="jeni5.jpeg">
+      <img src="jeni1.jpeg">
+      <img src="jeni9.jpeg">
+      <img src="jeni8.jpeg">
+      <img src="jeni7.jpeg">
+    </div>
+
+    <p class="nakama">✨ En cada aventura, siempre quiero que seas de la tripulación ✨</p>
+
+    <button onclick="transitionTo('valentine')">Continuar ❤️</button>
+  </div>
+
+  <!-- PANTALLA PREGUNTA -->
+  <div class="container fade" id="valentine">
+    <div class="heart">❤️</div>
+    <h1>¿Quieres ser mi San Valentín?</h1>
+    <p>Y aunque es complicado a veces y no todo es facil o sencillo igual es hermoso estar y pasar tiempo contigo.</p>
+
+    <button class="btn-romantic" onclick="transitionTo('finalScreen')">¡Sí! 💕</button>
+    <button id="noBtn">No 💔</button>
+  </div>
+
+  <!-- PANTALLA FINAL -->
+  <div class="container fade" id="finalScreen">
+    <h2>出航しよう</h2>
+    <h3>(Shukkō shiyō — “Zarpemos”)</h3>
+
+    <p>Gracias por decir que sí.  
+    Este viaje contigo apenas comienza y ya es  
+    lo más bonito que me ha pasado. 💖</p>
+
+    <img src="jeni6.jpeg">
+  </div>
+
+  <script>
+
+    /* --------- TRANSICIONES --------- */
+    function transitionTo(screenId) {
+      const pass = document.getElementById("password").value.toLowerCase();
+
+      if(screenId === "collage" && pass !== "bayit") {
+        alert("Contraseña incorrecta 💡");
+        return;
+      }
+
+      document.querySelectorAll('.container').forEach(div => {
+        div.classList.remove("show");
+      });
+
+      setTimeout(() => {
+        document.getElementById(screenId).classList.add("show");
+      }, 100);
+
+      launchTransitionPetals();
+    }
+
+    /* ---- Pétalos extra durante transiciones ---- */
+    function launchTransitionPetals() {
+      for(let i=0;i<25;i++){
+        const petal = document.createElement('div');
+        petal.classList.add('petal');
+        petal.style.left = Math.random()*100 + 'vw';
+        petal.style.animationDuration = (2 + Math.random()*2) + 's';
+        document.getElementById('petalCurtain').appendChild(petal);
+        setTimeout(()=>petal.remove(), 3500);
+      }
+    }
+
+    /* ---- Pétalos constantes ---- */
+    function createPetals(){
+      const curtain = document.getElementById('petalCurtain');
+      for(let i=0;i<20;i++){
+        const petal = document.createElement('div');
+        petal.classList.add('petal');
+        petal.style.left = Math.random()*100 + 'vw';
+        petal.style.animationDuration = 5 + Math.random()*4 + 's';
+        curtain.appendChild(petal);
+      }
+    }
+    createPetals();
+
+    /* ---- Corazones flotando ---- */
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart-float");
+      heart.innerHTML = "❤️";
+
+      const size = Math.floor(Math.random() * 35) + 15;
+      heart.style.fontSize = size + "px";
+      heart.style.left = Math.random() * 100 + "%";
+
+      document.getElementById("hearts").appendChild(heart);
+      setTimeout(() => heart.remove(), 4000);
+    }
+
+    setInterval(createHeart, 350);
+
+    /* ---- Botón "No" escapando ---- */
+    const noBtn = document.getElementById("noBtn");
+    noBtn.addEventListener("mouseenter", () => {
+      const container = document.getElementById("valentine");
+      let maxX = container.clientWidth - noBtn.clientWidth;
+      let maxY = container.clientHeight - noBtn.clientHeight;
+
+      let x = Math.random() * maxX;
+      let y = Math.random() * maxY;
+
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    });
+
+    /* ---- Música ---- */
+    document.addEventListener("DOMContentLoaded", function() {
+      const music = document.getElementById("bgMusic");
+      music.volume = 1.10;
+
+      music.play().catch(() => {
+        document.body.addEventListener("click", () => {
+          music.play();
+        }, { once: true });
+      });
+    });
+
+  </script>
+
+</body>
+</html>
